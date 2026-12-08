@@ -10,9 +10,11 @@ An OpenCode agent skill: local date/time awareness, deadline countdowns, and bac
 | `daysuntil "<YYYY-MM-DD[ HH:MM]>" [label]` | Countdown in days/hours/minutes to an exam or deadline (handles past dates too) |
 | `timer <minutes> [label]` | Background countdown; on completion fires a macOS notification + sound and prints `TIMER DONE:` so the agent is auto-notified |
 
-## Install (OpenCode)
+## Install
 
-Copy or symlink the skill into the global skills directory:
+Works with any Agent Skills-compatible CLI. Copy or symlink the skill folder into your tool's global skills directory:
+
+**OpenCode** — `~/.config/opencode/skills/`
 
 ```bash
 cp -r . ~/.config/opencode/skills/time-keeper
@@ -20,7 +22,19 @@ cp -r . ~/.config/opencode/skills/time-keeper
 ln -s "$(pwd)" ~/.config/opencode/skills/time-keeper
 ```
 
-For Claude Code: `~/.claude/skills/time-keeper`.
+**Claude Code** — `~/.claude/skills/`
+
+```bash
+ln -s "$(pwd)" ~/.claude/skills/time-keeper
+```
+
+**Codex CLI** — `~/.codex/skills/` (newer releases also read `~/.agents/skills/`)
+
+```bash
+ln -s "$(pwd)" ~/.codex/skills/time-keeper
+```
+
+Same `SKILL.md` format everywhere — install once, and the skill's `description` makes it auto-trigger in whichever CLI you use.
 
 ## Usage
 
