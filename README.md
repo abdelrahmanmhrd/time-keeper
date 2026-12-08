@@ -12,26 +12,26 @@ An OpenCode agent skill: local date/time awareness, deadline countdowns, and bac
 
 ## Install
 
-Works with any Agent Skills-compatible CLI. Copy or symlink the skill folder into your tool's global skills directory:
+Works with any Agent Skills-compatible CLI. Each skill lives under `skills/<name>/`; point your tool's global skills directory at the skill folder:
 
 **OpenCode** — `~/.config/opencode/skills/`
 
 ```bash
-cp -r . ~/.config/opencode/skills/time-keeper
+cp -r skills/time-keeper ~/.config/opencode/skills/time-keeper
 # or, to keep this repo as the single source of truth:
-ln -s "$(pwd)" ~/.config/opencode/skills/time-keeper
+ln -s "$(pwd)/skills/time-keeper" ~/.config/opencode/skills/time-keeper
 ```
 
 **Claude Code** — `~/.claude/skills/`
 
 ```bash
-ln -s "$(pwd)" ~/.claude/skills/time-keeper
+ln -s "$(pwd)/skills/time-keeper" ~/.claude/skills/time-keeper
 ```
 
 **Codex CLI** — `~/.codex/skills/` (newer releases also read `~/.agents/skills/`)
 
 ```bash
-ln -s "$(pwd)" ~/.codex/skills/time-keeper
+ln -s "$(pwd)/skills/time-keeper" ~/.codex/skills/time-keeper
 ```
 
 Same `SKILL.md` format everywhere — install once, and the skill's `description` makes it auto-trigger in whichever CLI you use.
@@ -53,10 +53,17 @@ Run `timer` in the background — it blocks for the full duration, then notifies
 
 ## Structure
 
+Multi-skill collection layout (one folder per skill, universally discoverable):
+
 ```
-SKILL.md               # skill instructions (frontmatter + usage rules)
-scripts/time-keeper.sh # the single script: now | daysuntil | timer
+skills/
+└── time-keeper/
+    ├── SKILL.md               # skill instructions (frontmatter + usage rules)
+    └── scripts/
+        └── time-keeper.sh     # the single script: now | daysuntil | timer
 ```
+
+Adding a new skill = creating `skills/<name>/SKILL.md`.
 
 ## License
 
